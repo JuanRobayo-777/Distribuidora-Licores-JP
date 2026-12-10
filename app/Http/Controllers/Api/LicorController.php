@@ -33,12 +33,16 @@ class LicorController extends Controller
         return new LicorResource($licor);
     }
 
-    public function update(UpdateLicorRequest $request, Licor $licor): LicorResource
-    {
-        $licor->update($request->validated());
+    public function update(UpdateLicorRequest $request, $id): JsonResponse
+{
+    $licor = Licor::findOrFail($id);
+    $licor->update($request->validated());
 
-        return new LicorResource($licor->fresh());
-    }
+    return response()->json([
+        'data' => new LicorResource($licor->fresh()),
+    ], 200);
+}
+
 
     public function destroy(Licor $licor): JsonResponse
     {
